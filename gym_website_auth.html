@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fitness Hub - Start Your Journey</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for a dark, high-energy gym theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 - Deep dark background */
+            color: #f8fafc; /* Slate 50 - Light text */
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1920x800/1e293b/f1f5f9?text=PUSH+YOUR+LIMITS');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .text-accent {
+            color: #ef4444; /* Red 500 - High energy accent */
+        }
+        .bg-accent {
+            background-color: #ef4444; /* Red 500 */
+        }
+        .hover\:bg-accent-dark:hover {
+            background-color: #dc2626; /* Red 600 */
+        }
+        /* Style for smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Navigation active link style */
+        .nav-link.active {
+            color: #ef4444;
+            border-bottom: 3px solid #ef4444;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header and Navigation Bar (Sticky) -->
+    <header class="bg-gray-900 sticky top-0 z-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo/Site Name -->
+                <a href="#home" class="text-3xl font-extrabold tracking-widest text-white scroll-link">
+                    <span class="text-accent">FITNESS</span> HUB
+                </a>
+
+                <!-- Main Navigation -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link scroll-link text-white hover:text-accent font-medium uppercase transition-colors" data-section="home">Home</a>
+                    <a href="#classes" class="nav-link scroll-link text-white hover:text-accent font-medium uppercase transition-colors" data-section="classes">Classes</a>
+                    <a href="#trainers" class="nav-link scroll-link text-white hover:text-accent font-medium uppercase transition-colors" data-section="trainers">Trainers</a>
+                    <a href="#membership" class="nav-link scroll-link text-white hover:text-accent font-medium uppercase transition-colors" data-section="membership">Membership</a>
+                    
+                    <!-- Dynamic Login/Dashboard Link -->
+                    <div id="auth-links" class="flex space-x-4">
+                        <!-- This button handles both Login and Sign Up -->
+                        <button id="login-signup-btn" class="text-white hover:text-accent font-medium uppercase transition-colors" onclick="openAuthModal('login')">
+                            Login / Sign Up
+                        </button>
+                        <!-- Dashboard Link (Visible after login) -->
+                        <a id="dashboard-link" href="#dashboard" class="nav-link scroll-link text-white hover:text-accent font-medium uppercase transition-colors hidden" data-section="dashboard">
+                            Dashboard
+                        </a>
+                        <!-- Logout Button (Visible after login) -->
+                        <button id="logout-btn" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg shadow-lg hover:bg-gray-600 transition-colors uppercase hidden" onclick="logoutUser()">
+                            Logout
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- CTA Button (Visible on larger screens) -->
+                <a href="#membership" class="hidden md:block bg-accent text-white font-bold py-2 px-6 rounded-lg shadow-lg hover:bg-accent-dark transition-colors uppercase scroll-link">
+                    Join Today!
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="w-full">
+
+        <!-- 1. HERO SECTION (Home) -->
+        <section id="home" class="hero-bg h-[90vh] flex items-center justify-center text-center">
+            <div class="max-w-4xl px-4 p-8 bg-gray-900/70 rounded-xl shadow-2xl">
+                <p class="text-accent text-lg font-semibold uppercase tracking-widest mb-4">Your Fitness Journey Starts Now</p>
+                <h1 class="text-6xl sm:text-7xl font-black uppercase leading-tight text-white mb-6">
+                    Achieve Your <span class="text-accent">Goals</span> With Our <span class="text-accent">Expert Guidance</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-10">
+                    From high-intensity training to specialized functional workouts—we provide the tools and support you need for success.
+                </p>
+                <div class="space-x-4">
+                    <a href="#membership" class="bg-accent text-white font-bold py-4 px-10 rounded-xl text-lg shadow-red-800/50 shadow-2xl hover:bg-accent-dark transition-colors inline-block scroll-link">
+                        View Membership
+                    </a>
+                    <a href="#classes" class="bg-white text-gray-900 font-bold py-4 px-10 rounded-xl text-lg hover:bg-gray-200 transition-colors inline-block scroll-link">
+                        View Classes
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SERVICES/CLASSES SECTION -->
+        <section id="classes" class="py-20 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-5xl font-extrabold mb-4 text-white uppercase">Our <span class="text-accent">Classes</span></h2>
+                <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+                    Designed for every fitness level, our classes provide the motivation and structure for optimal results.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Class Card 1: Weightlifting -->
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-xl border-t-4 border-accent hover:shadow-red-800/30 transition-shadow duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="dumbbell" class="w-12 h-12 text-accent mx-auto mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Strength Training</h3>
+                        <p class="text-gray-400 mb-4">Focus on building strength and muscle gain. Structured plans for beginners to advanced lifters.</p>
+                        <a href="#contact" class="text-accent hover:text-red-400 font-semibold scroll-link">View Schedule &rarr;</a>
+                    </div>
+                    
+                    <!-- Class Card 2: HIIT -->
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-xl border-t-4 border-accent hover:shadow-red-800/30 transition-shadow duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="zap" class="w-12 h-12 text-accent mx-auto mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3 text-white">HIIT (High-Intensity)</h3>
+                        <p class="text-gray-400 mb-4">A fast-paced, high-energy circuit workout designed for maximum calorie burn in minimal time.</p>
+                        <a href="#contact" class="text-accent hover:text-red-400 font-semibold scroll-link">View Schedule &rarr;</a>
+                    </div>
+
+                    <!-- Class Card 3: Yoga -->
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-xl border-t-4 border-accent hover:shadow-red-800/30 transition-shadow duration-300 transform hover:scale-[1.02]">
+                        <i data-lucide="activity" class="w-12 h-12 text-accent mx-auto mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Yoga and Core</h3>
+                        <p class="text-gray-400 mb-4">Achieve balance, improved flexibility, and mental peace with our guided yoga sessions.</p>
+                        <a href="#contact" class="text-accent hover:text-red-400 font-semibold scroll-link">View Schedule &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TRAINERS SECTION -->
+        <section id="trainers" class="py-20 bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-5xl font-extrabold mb-4 text-white uppercase">Meet Our <span class="text-accent">Experts</span></h2>
+                <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+                    Certified and passionate trainers dedicated to providing personalized guidance and accountability.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Trainer 1 -->
+                    <div class="p-6 rounded-xl bg-gray-900 shadow-xl border border-gray-700">
+                        <img src="https://placehold.co/150x150/ef4444/ffffff?text=TRAINER+A" alt="Trainer A" class="w-36 h-36 rounded-full mx-auto object-cover mb-4 border-4 border-accent">
+                        <h3 class="text-2xl font-bold text-white">Ravi Sharma</h3>
+                        <p class="text-accent font-semibold mb-2">Strength and Conditioning</p>
+                        <p class="text-gray-400 text-sm">5 years of experience. Specialist in Powerlifting and functional movement.</p>
+                    </div>
+
+                    <!-- Trainer 2 -->
+                    <div class="p-6 rounded-xl bg-gray-900 shadow-xl border border-gray-700">
+                        <img src="https://placehold.co/150x150/ef4444/ffffff?text=TRAINER+B" alt="Trainer B" class="w-36 h-36 rounded-full mx-auto object-cover mb-4 border-4 border-accent">
+                        <h3 class="text-2xl font-bold text-white">Priya Verma</h3>
+                        <p class="text-accent font-semibold mb-2">Yoga and Mobility Training</p>
+                        <p class="text-gray-400 text-sm">Expert in techniques for flexibility, mobility, and core strengthening.</p>
+                    </div>
+
+                    <!-- Trainer 3 -->
+                    <div class="p-6 rounded-xl bg-gray-900 shadow-xl border border-gray-700">
+                        <img src="https://placehold.co/150x150/ef4444/ffffff?text=TRAINER+C" alt="Trainer C" class="w-36 h-36 rounded-full mx-auto object-cover mb-4 border-4 border-accent">
+                        <h3 class="text-2xl font-bold text-white">Zayn Khan</h3>
+                        <p class="text-accent font-semibold mb-2">Nutrition and HIIT Specialist</p>
+                        <p class="text-gray-400 text-sm">Certified in diet planning and optimizing performance through high-intensity circuits.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DASHBOARD SECTION (Visible after login) -->
+        <section id="dashboard" class="py-20 bg-gray-900 min-h-[50vh] hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 id="dashboard-title" class="text-5xl font-extrabold mb-4 text-white uppercase">Your Personal <span class="text-accent">Dashboard</span></h2>
+                <div id="dashboard-content" class="text-gray-300 text-lg mb-12 max-w-4xl mx-auto bg-gray-800 p-10 rounded-xl shadow-2xl">
+                    <!-- Content will be injected here by JS after login -->
+                    <p class="text-2xl text-accent font-bold mb-4">Loading user profile...</p>
+                    <p class="text-sm text-gray-400">User ID: <span id="current-user-id">N/A</span></p>
+                    <div id="admin-panel-info" class="mt-8 p-6 bg-red-900/50 border border-red-500 rounded-lg hidden text-left">
+                        <h3 class="text-3xl text-red-400 font-bold mb-2 flex items-center">
+                            <i data-lucide="shield-alert" class="w-8 h-8 mr-3"></i> 
+                            ADMIN PANEL
+                        </h3>
+                        <p class="text-white">You have administrative privileges. You can access member management and internal tools.</p>
+                    </div>
+                    <button class="mt-8 bg-accent text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-accent-dark transition-colors uppercase" onclick="logoutUser()">
+                        Logout Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. MEMBERSHIP SECTION (Pricing) -->
+        <section id="membership" class="py-20 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-5xl font-extrabold mb-4 text-white uppercase">Our <span class="text-accent">Memberships</span></h2>
+                <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+                    Choose a plan that suits your lifestyle. Flexible terms and transparent pricing.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <!-- Basic Plan -->
+                    <div class="bg-gray-800 p-10 rounded-xl shadow-2xl border-t-8 border-gray-600 hover:shadow-gray-600/30 transition-shadow duration-300">
+                        <h3 class="text-3xl font-bold text-white mb-4">Basic Plan</h3>
+                        <p class="text-5xl font-black text-accent mb-6">₹1,999<span class="text-xl text-gray-400 font-normal">/month</span></p>
+                        <ul class="text-gray-300 text-left space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> Gym floor access (7 AM - 9 PM)</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> Full use of Cardio and Weight Area</li>
+                            <li class="flex items-center opacity-50"><i data-lucide="x" class="w-5 h-5 mr-2 text-gray-500"></i> Access to Group Classes</li>
+                            <li class="flex items-center opacity-50"><i data-lucide="x" class="w-5 h-5 mr-2 text-gray-500"></i> Discount on Personal Trainer</li>
+                        </ul>
+                        <button class="w-full bg-gray-600 text-white py-3 rounded-lg font-bold hover:bg-gray-700 transition-colors uppercase" onclick="showNotification('Basic Plan Selected', 'You have selected the Basic Plan. Please log in to complete.', 'blue')">
+                            Choose Basic
+                        </button>
+                    </div>
+
+                    <!-- Premium Plan (Featured) -->
+                    <div class="bg-gray-900 p-10 rounded-xl shadow-2xl border-t-8 border-accent transform scale-105 transition-transform duration-300 shadow-red-500/50">
+                        <h3 class="text-3xl font-bold text-accent mb-4">Premium Plan</h3>
+                        <p class="text-5xl font-black text-white mb-6">₹3,999<span class="text-xl text-gray-400 font-normal">/month</span></p>
+                        <ul class="text-white text-left space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> 24/7 Gym access</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> **All Group Classes Included**</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> Sauna and Locker access</li>
+                            <li class="flex items-center opacity-100"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> 1 Free Personal Training Session</li>
+                        </ul>
+                        <button class="w-full bg-accent text-white py-3 rounded-lg font-bold shadow-lg shadow-red-500/50 hover:bg-accent-dark transition-colors uppercase" onclick="showNotification('Premium Plan Selected', 'Premium Plan selected. Please log in to complete.', 'green')">
+                            Go Premium
+                        </button>
+                    </div>
+
+                    <!-- VIP Plan -->
+                    <div class="bg-gray-800 p-10 rounded-xl shadow-2xl border-t-8 border-yellow-500 hover:shadow-yellow-500/30 transition-shadow duration-300">
+                        <h3 class="text-3xl font-bold text-white mb-4">VIP Plan</h3>
+                        <p class="text-5xl font-black text-yellow-500 mb-6">₹7,999<span class="text-xl text-gray-400 font-normal">/month</span></p>
+                        <ul class="text-gray-300 text-left space-y-3 mb-8">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> 24/7 Gym access</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> All amenities included</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> Dedicated Nutrition Coach</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 mr-2 text-green-400"></i> **Unlimited Personal Training**</li>
+                        </ul>
+                        <button class="w-full bg-yellow-500 text-gray-900 py-3 rounded-lg font-bold hover:bg-yellow-600 transition-colors uppercase" onclick="showNotification('VIP Plan Selected', 'You have selected the VIP Plan. Please log in to complete.', 'blue')">
+                            Unlock VIP
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section id="contact" class="py-20 bg-gray-700">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-5xl font-extrabold mb-4 text-white uppercase"><span class="text-accent">Contact Us</span></h2>
+                <p class="text-gray-300 text-lg mb-12">
+                    Book a free trial or speak to a membership specialist. We are ready to help.
+                </p>
+
+                <div class="max-w-xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl border-t-4 border-accent">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="c_name" class="block text-sm font-medium text-gray-300 text-left mb-1">Full Name</label>
+                            <input type="text" id="c_name" class="mt-1 block w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:ring-accent focus:border-accent" placeholder="Your Full Name">
+                        </div>
+                        <div>
+                            <label for="c_email" class="block text-sm font-medium text-gray-300 text-left mb-1">Email Address</label>
+                            <input type="email" id="c_email" class="mt-1 block w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:ring-accent focus:border-accent" placeholder="email@example.com">
+                        </div>
+                        <div>
+                            <label for="c_message" class="block text-sm font-medium text-gray-300 text-left mb-1">Message / Inquiry</label>
+                            <textarea id="c_message" rows="4" class="mt-1 block w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:ring-accent focus:border-accent" placeholder="I would like to book a free trial..."></textarea>
+                        </div>
+                        <button type="button" class="w-full py-4 px-4 rounded-lg shadow-lg text-xl font-bold text-white bg-accent hover:bg-accent-dark transition-colors uppercase" onclick="showNotification('Form Submitted', 'Your message has been sent successfully. We will contact you shortly!', 'green')">
+                            Submit Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notification Message Box (Fixed position, hidden by default) -->
+        <div id="notification-box" class="fixed bottom-5 right-5 z-50 w-80 p-4 rounded-lg shadow-xl transition-transform transform translate-x-full duration-300 ease-out flex items-start space-x-3 text-white" style="display: none;">
+            <div id="notification-icon" class="flex-shrink-0 pt-1"></div>
+            <div>
+                <div id="notification-title" class="font-bold text-lg"></div>
+                <div id="notification-message" class="text-sm"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://instagram.com" target="_blank" class="text-gray-400 hover:text-accent transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                <a href="https://facebook.com" target="_blank" class="text-gray-400 hover:text-accent transition-colors"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                <a href="mailto:info@fitnesshub.com" class="text-gray-400 hover:text-accent transition-colors"><i data-lucide="mail" class="w-6 h-6"></i></a>
+            </div>
+            <p class="text-gray-500">&copy; 2025 FITNESS HUB. Train Hard, Live Strong. | <a href="#home" class="text-accent hover:underline scroll-link">Terms and Privacy</a></p>
+        </div>
+    </footer>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="fixed inset-0 bg-gray-900/80 z-[100] hidden justify-center items-center backdrop-blur-sm" onclick="closeAuthModal(event)">
+        <div class="bg-gray-800 p-8 rounded-xl w-full max-w-md shadow-2xl border-t-4 border-accent relative" onclick="event.stopPropagation()">
+            <button class="absolute top-4 right-4 text-gray-400 hover:text-white" onclick="closeAuthModal()">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <h2 id="auth-title" class="text-3xl font-bold text-white mb-6 text-center">Log In to Your Account</h2>
+
+            <div id="auth-error" class="p-3 mb-4 text-red-300 bg-red-900/50 rounded-lg border border-red-700 hidden"></div>
+
+            <form id="auth-form" class="space-y-4">
+                <div>
+                    <label for="auth-email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                    <input type="email" id="auth-email" required class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:ring-accent focus:border-accent" placeholder="user@example.com">
+                </div>
+                <div>
+                    <label for="auth-password" class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                    <input type="password" id="auth-password" required class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 text-white focus:ring-accent focus:border-accent" placeholder="******">
+                </div>
+
+                <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-lg shadow-lg text-lg font-bold text-white bg-accent hover:bg-accent-dark transition-colors uppercase">
+                    Log In
+                </button>
+            </form>
+
+            <div class="mt-6 text-center text-gray-400">
+                <span id="auth-switch-text">Don't have an account?</span>
+                <button id="auth-switch-btn" class="text-accent hover:text-red-400 font-semibold ml-2" onclick="toggleAuthMode()">Sign Up</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase Initialization and Scripting -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Set Debug logging for console visibility
+        setLogLevel('Debug');
+
+        // --- GLOBAL FIREBASE VARIABLES (MANDATORY) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        let app, db, auth;
+        let authMode = 'login'; // 'login' or 'signup'
+        const ADMIN_EMAIL = 'admin@fitnesshub.com'; // The specific admin email
+
+        // UI Elements
+        const dashboardSection = document.getElementById('dashboard');
+        const dashboardLink = document.getElementById('dashboard-link');
+        const loginSignupBtn = document.getElementById('login-signup-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const authModal = document.getElementById('auth-modal');
+        const authForm = document.getElementById('auth-form');
+        const authTitle = document.getElementById('auth-title');
+        const authSwitchText = document.getElementById('auth-switch-text');
+        const authSwitchBtn = document.getElementById('auth-switch-btn');
+        const authError = document.getElementById('auth-error');
+        const authSubmitBtn = document.getElementById('auth-submit-btn');
+
+        // --- 1. UTILITY FUNCTIONS ---
+        
+        const notificationBox = document.getElementById('notification-box');
+        
+        // Function to display notification
+        window.showNotification = function(title, message, type) {
+            const titleEl = document.getElementById('notification-title');
+            const messageEl = document.getElementById('notification-message');
+            const iconEl = document.getElementById('notification-icon');
+
+            let bgColor, iconSvg;
+            const iconClasses = 'w-6 h-6 stroke-2'; 
+
+            // Manual SVG Injection (using Lucide icons syntax)
+            if (type === 'green') {
+                bgColor = 'bg-green-500';
+                iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="${iconClasses}"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`; // CheckCircle
+            } else if (type === 'red') {
+                bgColor = 'bg-red-500';
+                iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="${iconClasses}"><path d="m21.73 18-9-15.58L3.27 18Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`; // AlertTriangle
+            } else {
+                bgColor = 'bg-blue-500';
+                iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="${iconClasses}"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`; // Info
+            }
+            
+            notificationBox.className = `fixed bottom-5 right-5 z-50 w-80 p-4 rounded-lg shadow-xl transition-transform transform translate-x-full duration-300 ease-out flex items-start space-x-3 text-white ${bgColor}`;
+
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            iconEl.innerHTML = iconSvg; 
+
+            notificationBox.style.display = 'flex';
+            setTimeout(() => {
+                notificationBox.classList.remove('translate-x-full');
+                notificationBox.classList.add('translate-x-0');
+            }, 10);
+
+            setTimeout(() => {
+                notificationBox.classList.remove('translate-x-0');
+                notificationBox.classList.add('translate-x-full');
+                setTimeout(() => {
+                    notificationBox.style.display = 'none';
+                }, 300);
+            }, 3000);
+        }
+
+        // Function to close the Auth Modal
+        window.closeAuthModal = function (event) {
+            if (!event || event.target === authModal) {
+                authModal.style.display = 'none';
+                authError.classList.add('hidden');
+            }
+        }
+
+        // Function to handle logout
+        window.logoutUser = async function() {
+            if (!auth) {
+                console.error("Auth service not initialized.");
+                return;
+            }
+            try {
+                await signOut(auth);
+                showNotification('Signed Out', 'You have been successfully logged out.', 'blue');
+            } catch (error) {
+                console.error("Logout Error:", error);
+                showNotification('Logout Failed', 'Please try again.', 'red');
+            }
+        }
+
+
+        // --- 2. FIREBASE INITIALIZATION AND AUTHENTICATION ---
+        
+        async function initializeFirebase() {
+            if (!firebaseConfig) {
+                console.error("Firebase configuration is missing.");
+                return;
+            }
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                console.log("Firebase services initialized.");
+
+                // Mandatory initial sign-in
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                    console.log("Signed in with custom token.");
+                } else {
+                    await signInAnonymously(auth);
+                    console.log("Signed in anonymously.");
+                }
+                
+                // Set up the listener for auth state changes
+                onAuthStateChanged(auth, handleAuthStateChange);
+
+            } catch (error) {
+                console.error("Firebase Initialization or Sign-In failed:", error);
+            }
+        }
+
+        function handleAuthStateChange(user) {
+            const currentUserIdEl = document.getElementById('current-user-id');
+            const adminPanelInfoEl = document.getElementById('admin-panel-info');
+            
+            if (user && !user.isAnonymous) {
+                // User is logged in (via email/password)
+                const userId = user.uid;
+                const userEmail = user.email;
+                const isAdmin = userEmail === ADMIN_EMAIL; // Admin check
+
+                // UI update
+                loginSignupBtn.classList.add('hidden');
+                dashboardLink.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+                dashboardSection.classList.remove('hidden');
+
+                // Dashboard Content Update
+                const welcomeMessage = isAdmin 
+                    ? `Welcome, Admin ${userEmail}!`
+                    : `Welcome, Fitness Enthusiast! ${userEmail}`;
+                
+                document.getElementById('dashboard-title').textContent = isAdmin ? 'Admin Control Panel' : 'Your Personal Dashboard';
+                document.getElementById('dashboard-content').querySelector('p').innerHTML = welcomeMessage;
+                currentUserIdEl.textContent = userId;
+
+                if (isAdmin) {
+                    adminPanelInfoEl.classList.remove('hidden');
+                    // Ensure lucide icons are created inside the dynamically visible div
+                    lucide.createIcons(); 
+                } else {
+                    adminPanelInfoEl.classList.add('hidden');
+                }
+                
+                // Example data fetch
+                fetchExampleData(userId);
+
+            } else {
+                // User is logged out or anonymous
+                loginSignupBtn.classList.remove('hidden'); // SHOW LOGIN BUTTON
+                dashboardLink.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                dashboardSection.classList.add('hidden');
+                currentUserIdEl.textContent = 'N/A';
+            }
+        }
+
+        async function fetchExampleData(userId) {
+            // Firestore data read example (private user data)
+            const path = `/artifacts/${appId}/users/${userId}/profile_stats`;
+            try {
+                // Example: just checking if the collection is accessible
+                const q = collection(db, path);
+                await getDocs(q);
+                console.log(`Successfully checked Firestore path: ${path}`);
+            } catch (e) {
+                // NOTE: 'Missing or insufficient permissions' error is expected here
+                // if the user hasn't written any data yet.
+                console.error("Error accessing user-specific Firestore data:", e.message);
+            }
+        }
+
+        // --- 3. AUTH MODAL & FORM LOGIC ---
+
+        // Function to open the Auth Modal
+        window.openAuthModal = function(mode = 'login') {
+            authMode = mode;
+            authModal.style.display = 'flex';
+            updateModalUI();
+        }
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'signup' : 'login';
+            updateModalUI();
+        }
+
+        function updateModalUI() {
+            authError.classList.add('hidden');
+            if (authMode === 'login') {
+                authTitle.textContent = 'Log In to Your Account';
+                authSubmitBtn.textContent = 'Log In';
+                authSwitchText.textContent = "Don't have an account?";
+                authSwitchBtn.textContent = 'Sign Up';
+            } else {
+                authTitle.textContent = 'Create a New Account';
+                authSubmitBtn.textContent = 'Sign Up';
+                authSwitchText.textContent = "Already have an account?";
+                authSwitchBtn.textContent = 'Log In';
+            }
+        }
+
+        function displayAuthError(message) {
+            authError.textContent = message;
+            authError.classList.remove('hidden');
+        }
+
+        // Handle form submission (Login or Signup)
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            authError.classList.add('hidden');
+
+            if (!auth) {
+                displayAuthError("Authentication service is not ready. Please wait.");
+                return;
+            }
+
+            if (password.length < 6) {
+                displayAuthError("Password must be at least 6 characters long.");
+                return;
+            }
+            
+            authSubmitBtn.disabled = true;
+            authSubmitBtn.textContent = authMode === 'login' ? 'Logging In...' : 'Signing Up...';
+
+            try {
+                if (authMode === 'login') {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showNotification('Success!', `Welcome back, ${email}!`, 'green');
+                } else {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    showNotification('Account Created!', `Welcome to the Hub, ${email}!`, 'green');
+                }
+                closeAuthModal();
+
+            } catch (error) {
+                console.error("Auth Error:", error);
+                const errorMessage = error.code.startsWith('auth/') ? error.code.split('/')[1].replace(/-/g, ' ') : 'An unknown error occurred.';
+                // Basic formatting for error message
+                displayAuthError(errorMessage.charAt(0).toUpperCase() + errorMessage.slice(1));
+            } finally {
+                authSubmitBtn.disabled = false;
+                updateModalUI(); // Reset button text
+            }
+        });
+
+
+        // --- 4. NAVIGATION AND INITIALIZATION ---
+        
+        const headerHeight = 80;
+
+        // Function to handle smooth scrolling and section offset
+        function handleScrollLink(event) {
+            event.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement) {
+                // If the target is hidden (like the dashboard), notify the user and prompt login
+                if (targetElement.classList.contains('hidden') && targetId === '#dashboard') {
+                     showNotification('Access Denied', 'Please log in to view your Dashboard.', 'red');
+                     window.openAuthModal('login');
+                     return;
+                }
+
+                const targetPosition = targetElement.offsetTop - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Function to handle active navigation link styles
+        function updateNavLinkStyles() {
+            // Only consider visible sections
+            const sections = document.querySelectorAll('main section:not(.hidden)');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const scrollPosition = window.scrollY + headerHeight + 10; 
+            
+            let currentSectionId = 'home'; 
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === currentSectionId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Initial Setup
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons(); // Render all static icons
+            initializeFirebase();
+
+            document.querySelectorAll('.scroll-link').forEach(link => {
+                link.addEventListener('click', handleScrollLink);
+            });
+
+            window.addEventListener('scroll', updateNavLinkStyles);
+            updateNavLinkStyles();
+        });
+
+    </script>
+</body>
+</html>
